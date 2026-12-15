@@ -1,0 +1,66 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Laravel
+bootstrap/cache/
+storage/
+vendor/
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Vue
+dist/
+dist-ssr/
+*.local
+.vscode/
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Backups
+backups/
+*.backup.sql
+
+# Docker
+*.env.docker
+
+# Build artifacts
+build/
+
+# Private agent state, operations and generated release artifacts
+.opencode/
+.codex/
+.playwright-cli/
+output/
+reports/
+frontend/output/
+goal-objective.md
+GOAL.md
+PLAN.md
+STATUS.md
+WORKLOG.md
+WORKING_STATE.md
+*.jsonl
+*.ndjson
+*.log.*
+*.dump
+*.sql.gz
+*.tar
+*.tar.gz
+*.zip
+.env.*
+!.env.example

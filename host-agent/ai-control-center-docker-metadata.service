@@ -1,0 +1,45 @@
+[Unit]
+Description=Allowlisted read-only Docker metadata for AlexanderPHP AI Control Center
+After=local-fs.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+User=ai-control-docker-reader
+Group=ai-control-agent-socket
+SupplementaryGroups=docker
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/ai-control-center/docker-metadata-helper.py
+Environment=DOCKER_METADATA_SOCKET=/run/ai-control-center-docker-metadata/metadata.sock
+EnvironmentFile=/etc/default/ai-control-center-docker-metadata
+RuntimeDirectory=ai-control-center-docker-metadata
+RuntimeDirectoryMode=0750
+UMask=0007
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=5s
+MemoryMax=48M
+CPUQuota=10%
+TasksMax=8
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+ReadWritePaths=/run/ai-control-center-docker-metadata
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ai-control-center-docker-metadata
+
+[Install]
+WantedBy=multi-user.target
